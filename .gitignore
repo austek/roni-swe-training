@@ -10,6 +10,3 @@ build/
 
 # OS
 .DS_Store
-
-# Local tooling
-.serena/
