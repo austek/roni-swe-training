@@ -9,6 +9,7 @@ group = "com.roniustek"
 version = "0.0.1-SNAPSHOT"
 
 repositories {
+	maven("https://maven-central.storage-download.googleapis.com/maven2/")
 	mavenCentral()
 }
 
