@@ -10,6 +10,22 @@ Spring Boot 4.1, Java 17, Gradle.
 ./gradlew spotlessCheck   # what CI runs
 ```
 
+## Dependency checksums
+
+Gradle checks dependencies against `gradle/verification-metadata.xml`. Source and Javadoc files
+are exempt, because only IDEs read them. After you add or update a dependency or plugin, record
+the new checksums and commit them:
+
+```
+./gradlew --write-verification-metadata sha256 spotlessCheck build
+```
+
+Run it on JDK 17, which CI uses, and again on JDK 25. Spotless picks a different formatter
+version on each.
+
+The command records changed checksums without complaint, so review the diff of that file. A
+changed checksum for an unchanged version needs investigation; do not commit it.
+
 ## A note on dependency names
 
 This project targets Spring Boot 4.1, which renamed several starter dependencies. Most
